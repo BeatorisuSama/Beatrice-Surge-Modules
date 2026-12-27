@@ -1,6 +1,6 @@
-# Beatrice Surge Modules
+# Beatrice Surge Modules｜贝蒂的 Surge 模块
 
-[![Validate Surge Modules](https://github.com/BeatriceArchive/Beatrice-Surge-Modules/actions/workflows/validate.yml/badge.svg)](https://github.com/BeatriceArchive/Beatrice-Surge-Modules/actions/workflows/validate.yml)
+[![Validate Surge Modules](https://github.com/BeatorisuSama/Beatrice-Surge-Modules/actions/workflows/validate.yml/badge.svg)](https://github.com/BeatorisuSama/Beatrice-Surge-Modules/actions/workflows/validate.yml)
 
 贝蒂的 Surge iOS 模块仓库。这里保存可直接安装的模块、对应脚本与行为测试；不保存真实代理节点、订阅地址或账号凭据。
 
@@ -17,10 +17,10 @@
 
 ### 安装地址
 
-- [贝蒂的 Surge 托管设置](https://raw.githubusercontent.com/BeatriceArchive/Beatrice-Surge-Modules/main/Modules/Beatrice-Surge-System.sgmodule)
-- [贝蒂的基础面板](https://raw.githubusercontent.com/BeatriceArchive/Beatrice-Surge-Modules/main/Modules/Betty-Basic-Panel.sgmodule)
-- [贝蒂的哔哩哔哩每日签到](https://raw.githubusercontent.com/BeatriceArchive/Beatrice-Surge-Modules/main/Modules/Betty-Bilibili-Daily.sgmodule)
-- [贝蒂的哔哩哔哩 Cookie 获取](https://raw.githubusercontent.com/BeatriceArchive/Beatrice-Surge-Modules/main/Modules/Betty-Bilibili-Cookie.sgmodule)
+- [贝蒂的 Surge 托管设置](https://raw.githubusercontent.com/BeatorisuSama/Beatrice-Surge-Modules/main/Modules/Beatrice-Surge-System.sgmodule)
+- [贝蒂的基础面板](https://raw.githubusercontent.com/BeatorisuSama/Beatrice-Surge-Modules/main/Modules/Betty-Basic-Panel.sgmodule)
+- [贝蒂的哔哩哔哩每日签到](https://raw.githubusercontent.com/BeatorisuSama/Beatrice-Surge-Modules/main/Modules/Betty-Bilibili-Daily.sgmodule)
+- [贝蒂的哔哩哔哩 Cookie 获取](https://raw.githubusercontent.com/BeatorisuSama/Beatrice-Surge-Modules/main/Modules/Betty-Bilibili-Cookie.sgmodule)
 
 ## 模块说明
 
@@ -154,9 +154,9 @@ Bilibili 会话恢复、分享 `-403` 调查、PC-client 请求依据与真实�
 
 ## 与其他 Beatrice 仓库的关系
 
-- [Beatrice-Surge-Config](https://github.com/BeatriceArchive/Beatrice-Surge-Config) 负责完整 Surge Profile 的网络基线、策略组与规则。
+- 历史 Surge Profile 模板已归档，不再作为公开安装入口；本模块库保持独立。
 - 本仓库负责可独立安装的 Surge 模块与脚本。
-- 私人 `Beatrice-Sub` 工作台可生成订阅输出，但本仓库不依赖它才能安装或运行模块。
+- 私人订阅工作台与公开模块库独立，本仓库不依赖私有订阅或账号才能安装或运行模块。
 
 `Beatrice-Surge-System.sgmodule` 与 Config 的重叠 General 项由生态验证检查，避免两个仓库悄悄形成冲突值。
 
@@ -170,7 +170,7 @@ node --test tests/*.test.mjs
 for script in Scripts/*.js scripts/*.js; do node --check "$script"; done
 ```
 
-如需在本地复现 Config 契约检查，先把 `Beatrice-Surge-Config` 检出到 workflow 固定的提交，再运行：
+历史 Config 契约检查需要获得对应历史模板的授权访问，并检出 workflow 固定的提交；不再把旧公开链接当作可用的下载入口。在本地将该授权副本放入 `Beatrice-Surge-Config` 目录后运行：
 
 ```bash
 node scripts/validate-config-contract.mjs Beatrice-Surge-Config/Beatrice-Surge.conf Modules/Beatrice-Surge-System.sgmodule
@@ -182,7 +182,7 @@ node scripts/validate-config-contract.mjs Beatrice-Surge-Config/Beatrice-Surge.c
 - 不触发真实 Bilibili 写入。
 - 对关键状态机、请求上下文、失败边界与跨模块契约做确定性验证。
 
-GitHub Actions 还会核对与 `Beatrice-Surge-Config` 的共享 General 契约。
+原 GitHub Actions 设计包括历史 Config 的共享 General 契约检查；归档后的权限及当前 CI 成功状态需以真实运行回执确认。
 
 ## 仓库结构
 
@@ -204,3 +204,10 @@ tests/      mock Surge 行为测试
 
 完整条款见 [`LICENSE`](LICENSE)。第三方材料仍按各自原始许可证与版权声明执行。
 
+
+## 当前维护交接（2026-12-27）
+
+- 现 GitHub 用户名为 `BeatorisuSama`；上述安装地址仅更新仓库 owner，原模块文件、版本、行为和 LICENSE 继承不变。旧署名 `BeatriceArchive` 保留其历史版权含义。
+- 模块维护采用最小改动；System 系统基线、Basic Panel 1.5.3、Bilibili Daily 1.14.0、Bilibili Cookie 1.6.1 分别独立。公开提供可选模块不等于为任何账号启用后台自动任务。
+- 审查入口：`Modules/`、`Scripts/`、`docs/`、`scripts/`、`tests/`、`.github/workflows/`；版本和真机行为以各模块实际内容和验证回执为准。不得通过读取真实 Cookie 或账号凭据测试。
+- 不在此公开仓库披露或链接私人订阅、节点、内部运营站、私人配置仓或真实身份记录。
